@@ -1,0 +1,60 @@
+# Audio/Video processing
+faster-whisper>=0.10.0
+moviepy>=1.0.3
+# 0.2.0 is the latest published ffmpeg-python release.
+ffmpeg-python>=0.2.0
+librosa>=0.10.0
+soundfile>=0.12.1
+
+# Speaker diarization and voice processing
+# The project uses the 3.x Pipeline API. PyAnnote 4.x introduces TorchCodec,
+# which requires shared FFmpeg DLLs on Windows and is not needed here.
+pyannote.audio>=3.3.0,<4.0.0
+speechbrain>=1.0.0
+resemblyzer @ git+https://github.com/resemble-ai/Resemblyzer.git
+numpy>=1.24.0
+scipy>=1.10.0
+
+# GPU Support: AMD ROCm build of PyTorch for this machine (Ryzen AI MAX+ 395,
+# Radeon 8060S, gfx1151).  The wheels come from AMD's index, not PyPI, and the
+# rocm runtime version must exactly match the torch build.  Do NOT replace
+# these pins with a plain "torch" requirement -- PyPI would install a CPU-only
+# build and silently disable GPU diarization/embeddings.
+--extra-index-url https://rocm.nightlies.amd.com/v2/gfx1151/
+torch==2.10.0+rocm7.13.0a20260502
+torchaudio==2.10.0+rocm7.13.0a20260502
+rocm[libraries]==7.13.0a20260502
+
+# ONNX transcription. optimum 2.x moved optimum.onnxruntime into the separate
+# optimum-onnx package, which requires optimum~=2.1 and transformers<4.58.
+# Do NOT loosen these pins: optimum 2.2+/transformers 5.x cannot provide the
+# ONNX (GPU) transcription backend at all.
+optimum-onnx>=0.1.0
+optimum~=2.1.0
+transformers>=4.36,<4.58
+# The ONNX Runtime itself is chosen per-GPU by bootstrap.install_onnx_runtime
+# (onnxruntime / onnxruntime-gpu / onnxruntime-directml / onnxruntime-rocm).
+
+# Optional: Face recognition
+insightface>=0.7.3
+opencv-python>=4.8.0
+
+# GUI
+PySide6>=6.6.0
+
+# Data processing
+pandas>=2.0.0
+tqdm>=4.66.0
+
+# Utilities
+pydantic>=2.0.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# Development
+pytest>=7.4.0
+pytest-cov>=4.1.0
+black>=23.0.0
+isort>=5.12.0
+mypy>=1.5.0
+
